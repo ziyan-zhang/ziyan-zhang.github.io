@@ -22,7 +22,7 @@
 
 :root {
   color-scheme: only light;
-  --paper: #fffefa;
+  --paper: #fffcf6;
   --ink: #203b38;
   --copy: #3d5352;
   --soft: #536765;
@@ -34,6 +34,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
+  isolation: isolate;
   background: var(--paper);
   color: var(--copy);
   font: 1rem/1.6 "DM Sans", "Segoe UI", Arial, sans-serif;
@@ -66,8 +67,37 @@ a:focus-visible { outline: 3px solid #127866; outline-offset: 4px; border-radius
 /* Keep the shoreline below the text, even when the introduction wraps. */
 header {
   --shore: clamp(20rem, 33.333vw, 32rem);
-  background: #fef9f0 var(--landscape, url("assets/hills.webp")) center bottom / 100% var(--shore) no-repeat;
+  position: relative;
   padding-bottom: calc(var(--shore) * .275);
+}
+@media screen {
+  /* Carry the colors of the two banks into the paper behind the text. */
+  header::before, header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    pointer-events: none;
+  }
+  header::before {
+    --wash: 20rem;
+    --waterline: calc(100% - var(--wash));
+    top: 0;
+    bottom: calc(-1 * var(--wash));
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 32% 15rem at 0 var(--waterline), #e5efd6, transparent),
+      radial-gradient(ellipse 32% 15rem at 100% var(--waterline), #edf1d4, transparent),
+      linear-gradient(to top, transparent, #fef9f0 var(--wash));
+  }
+  /* Fade the banks a little earlier than the boat and its reflection. */
+  header::after {
+    z-index: -1;
+    height: var(--shore);
+    background: var(--landscape, url("assets/hills.webp")) center bottom / 100% 100% no-repeat;
+    --fade: radial-gradient(ellipse 190% 100% at top, #000 91%, #000e 94%, #0003 98%, transparent);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
 }
 .bar, .brand, nav, .contact, .contact a, .topics, .topics li, .links, footer {
   display: flex;
@@ -175,7 +205,7 @@ section { padding-block: 2rem; }
 .topics .icon { flex: none; width: 1.05rem; height: 1.05rem; color: #397561; }
 
 /* Bibliography */
-#publications { border-top: 1px solid var(--rule); padding-top: 1.6rem; padding-bottom: .6rem; }
+#publications { padding-top: .75rem; padding-bottom: .6rem; }
 #publications h2 { margin-bottom: .2rem; }
 article {
   scroll-margin-top: 1rem;
@@ -221,7 +251,7 @@ footer { padding: 1.2rem 0 2rem; gap: 1.2rem; font-size: .86rem; color: var(--so
 footer a:last-child { margin-left: auto; }
 
 @media screen and (min-width: 77rem) and (max-width: 82rem) {
-  header { background-size: 110% var(--shore); background-position: 75% bottom; }
+  header::after { background-size: 110% 100%; background-position: 75% bottom; }
 }
 @media screen and (max-width: 77rem) {
   header {
@@ -296,7 +326,7 @@ footer a:last-child { margin-left: auto; }
   @page { margin: 14mm; }
   html { font-size: 10pt; }
   body { color: #222; background: white; font-variant-ligatures: none; }
-  header { background: none; padding: 0; }
+  header { padding: 0; }
   .bar, .skip, footer, .profile figure, svg { display: none; }
   .profile { display: block; padding-top: 0; }
   .wrap { width: 100%; }
@@ -314,6 +344,7 @@ footer a:last-child { margin-left: auto; }
   }
   .contact a::after { content: attr(title); font: 400 .9rem/1.5 "DM Sans", sans-serif; }
   #research, #publications { padding-block: 1rem 0; gap: .35rem; }
+  #publications { border-top: 1px solid var(--rule); }
   #research { flex-direction: column; align-items: start; padding-bottom: 1rem; }
   .topics { display: flex; gap: 0; }
   .topics li, .venue span { padding: 0; background: none; font-size: .9rem; }
