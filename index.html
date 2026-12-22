@@ -1,147 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ziyan Zhang — Ph.D. student at Sun Yat-sen University. Research in file systems, storage systems, and GPU-initiated I/O.">
-  <title>Ziyan Zhang | Systems Research</title>
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#fef9f0">
+  <meta name="description" content="Ziyan Zhang (张子岩), Ph.D. student at Sun Yat-sen University. Research in file systems, storage systems, and GPU-initiated I/O.">
+  <title>Ziyan Zhang 张子岩 | Systems Research</title>
   <link rel="canonical" href="https://ziyan-zhang.github.io/">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/sunrise.svg">
+  <link rel="preload" href="assets/fonts/Fraunces_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261222">
 </head>
-<body>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Ziyan Zhang home">ZZ<span class="wordmark-dot">.</span></a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark mode</button>
-      </nav>
-    </header>
+<body id="top">
+  <a class="skip" href="#publications">Skip to publications</a>
+  <header id="about">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="#top" aria-label="Ziyan Zhang home">
+          <img src="assets/sunrise.svg" width="40" height="37" alt="">
+          <span>ZZ<span>.</span></span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+        </nav>
+      </div>
 
-    <main id="top">
-      <section class="hero" id="about" aria-labelledby="name">
-        <div class="hero-main">
-          <p class="eyebrow">Computer Systems · Storage · GPU I/O</p>
-          <h1 id="name">Ziyan Zhang <span lang="zh-Hans" class="chinese-name">张子岩</span></h1>
-          <p class="hero-subtitle">Ph.D. Student · School of Computer Science and Engineering<br>Sun Yat-sen University, Guangzhou, China</p>
-          <p class="intro">My work focuses on file systems and storage, especially how different system layers interact. I'm also exploring GPU-initiated I/O and storage support for LLM inference.</p>
-          <div class="profile-links" aria-label="Profiles and contact">
-            <a href="mailto:zhangzy273@mail2.sysu.edu.cn">Email <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/ziyan-zhang" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://orcid.org/0009-0006-6429-3991" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a>
+      <div class="profile">
+        <div class="bio">
+          <h1>Ziyan Zhang <span lang="zh-Hans">张子岩</span></h1>
+          <p class="role">Ph.D. student at <strong>Sun Yat-sen University</strong></p>
+          <p class="school">School of Computer Science and Engineering <span>Guangzhou, China</span></p>
+          <p class="intro">I study file systems and storage, especially how different layers of a system interact. I’m also exploring GPU-initiated I/O and how storage can support LLM inference.</p>
+          <div class="contact">
+            <a href="mailto:zhangzy273@mail2.sysu.edu.cn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+              Email
+            </a>
+            <a href="https://github.com/ziyan-zhang" target="_blank" rel="noopener noreferrer">
+              <svg width="19" height="19" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.51.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.73c.68 0 1.36.09 2 .27 1.52-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.74.54 1.5v2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+              GitHub
+            </a>
+            <a href="https://orcid.org/0009-0006-6429-3991" target="_blank" rel="noopener noreferrer">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle fill="currentColor" cx="12" cy="12" r="12"/><circle fill="white" cx="6.7" cy="5.8" r="1.15"/><path d="M6.7 8v10m3.6-9.2h3a4.2 4.2 0 0 1 0 8.4h-3z" stroke="white" stroke-width="1.65" fill="none"/></svg>
+              ORCID
+            </a>
           </div>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/profile.webp" alt="Ziyan Zhang outdoors on a stone bridge at sunset" width="224" height="280" fetchpriority="high">
+
+        <figure>
+          <img src="assets/profile.webp?v=800" width="800" height="1000" fetchpriority="high" alt="Ziyan Zhang on a stone bridge at sunset">
           <figcaption>A little fresh air, now and then.</figcaption>
+          <svg class="rays" viewBox="0 0 48 45" fill="none" aria-hidden="true">
+            <path d="M5 21Q8 7 12 4M19 27l17-14M24 39q11-3 20-2" stroke="#edaa36" stroke-width="4" stroke-linecap="round"/>
+          </svg>
         </figure>
-      </section>
+      </div>
+    </div>
+  </header>
 
-      <section class="section research-section" id="research" aria-labelledby="research-heading">
-        <div class="section-heading">
-          <h2 id="research-heading">Research interests</h2>
+  <main class="wrap">
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research interests</h2>
+      <ul class="topics">
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V6a2 2 0 0 1 2-2h5l2.6 3H20a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>
+          File systems
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.4"/><path d="M4 6v12c0 4.5 16 4.5 16 0V6M4 12c0 4.5 16 4.5 16 0"/></svg>
+          Storage systems
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+          Operating systems
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
+          GPU I/O
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          LLM inference &amp; storage
+        </li>
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-title">
+      <h2 id="pub-title">Publications</h2>
+      <article>
+        <div class="venue"><span>ACM TACO</span> 2026</div>
+        <div>
+          <h3><a href="https://doi.org/10.1145/3858621" target="_blank" rel="noopener noreferrer">StrataJ: Enhancing File System Journaling Scalability via Adaptive Concurrency Control and Full-Stack Optimizations</a></h3>
+          <p class="authors"><strong>Ziyan Zhang</strong>, Yubo Liu, Yongfeng Wang, Yuanyin Zhang, Shaoyin Huang, Yuxiao Han, Jinhui Wei, Yizhuo Rao, Languang Gao, Zhiguang Chen, and Yutong Lu.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1145/3858621" target="_blank" rel="noopener noreferrer">DOI 10.1145/3858621</a>
+          </div>
         </div>
-        <div class="interest-tags" aria-label="Research interests">
-          <span>File systems</span> <span>Storage systems</span> <span>Operating systems</span> <span>GPU I/O</span> <span>LLM inference &amp; storage</span>
+      </article>
+      <article>
+        <div class="venue"><span>ACM TACO</span> 2026</div>
+        <div>
+          <h3><a href="https://dl.acm.org/doi/full/10.1145/3848516" target="_blank" rel="noopener noreferrer">OR-LSM: Optimizing Read Performance for LSM-KVS via Adaptive Caching Management and Scan Mode Selection</a></h3>
+          <p class="authors">Shaoyin Huang, <strong>Ziyan Zhang</strong>, Jiazhi Jiang, Yang Liu, Yutong Lu, and Zhiguang Chen.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1145/3848516" target="_blank" rel="noopener noreferrer">DOI 10.1145/3848516</a>
+          </div>
         </div>
-      </section>
-
-      <section class="section" id="publications" aria-labelledby="publications-heading">
-        <div class="section-heading">
-          <h2 id="publications-heading">Publications</h2>
+      </article>
+      <article>
+        <div class="venue"><span>HPDC</span> 2026</div>
+        <div>
+          <h3><a href="https://doi.org/10.1145/3806645.3807574" target="_blank" rel="noopener noreferrer">POLAR-PIC: A Holistic Framework for Matrixized PIC with Co-Designed Compute, Layout, and Communication</a></h3>
+          <p class="authors">Yizhuo Rao, Xingjian Cui, Shangzhi Pang, Jiabin Xie, Guangnan Feng, Jinhui Wei, <strong>Ziyan Zhang</strong>, Languang Gao, Zhenyu Wang, Zhiguang Chen, and Yutong Lu.</p>
+          <p>35th International Symposium on High-Performance Parallel and Distributed Computing</p>
+          <div class="links">
+            <a href="https://doi.org/10.1145/3806645.3807574" target="_blank" rel="noopener noreferrer">DOI 10.1145/3806645.3807574</a>
+            <a href="https://arxiv.org/abs/2604.19337" target="_blank" rel="noopener noreferrer">arXiv</a>
+          </div>
         </div>
-
-        <article class="publication">
-          <div class="publication-year">2026</div>
-          <div class="publication-content">
-            <div class="pub-meta"><span class="venue">ACM TACO</span> <span class="status published">Published</span></div>
-            <h3>StrataJ: Enhancing File System Journaling Scalability via Adaptive Concurrency Control and Full-Stack Optimizations</h3>
-            <p class="authors"><strong>Ziyan Zhang</strong>, Yubo Liu, Yongfeng Wang, Yuanyin Zhang, Shaoyin Huang, Yuxiao Han, Jinhui Wei, Yizhuo Rao, Languang Gao, Zhiguang Chen, and Yutong Lu.</p>
-            <p class="pub-details">Just Accepted online · October 2026 · Version of Record forthcoming</p>
-            <div class="pub-links">
-              <a href="https://doi.org/10.1145/3858621" target="_blank" rel="noopener noreferrer">DOI: 10.1145/3858621 <span aria-hidden="true">↗</span></a>
-            </div>
+      </article>
+      <article>
+        <div class="venue"><span>FCS</span> 2026</div>
+        <div>
+          <h3><a href="https://doi.org/10.1007/s11704-024-40710-5" target="_blank" rel="noopener noreferrer">Superior F1-score: I/O feature driven algorithms for stream computing systems workload identification</a></h3>
+          <p class="authors">Yuxiao Han, Yubo Liu, <strong>Ziyan Zhang</strong>, Fei Li, Zhiguang Chen, and Nong Xiao.</p>
+          <p>Frontiers of Computer Science, 20(5), Article 2005102</p>
+          <div class="links">
+            <a href="https://doi.org/10.1007/s11704-024-40710-5" target="_blank" rel="noopener noreferrer">DOI 10.1007/s11704-024-40710-5</a>
           </div>
-        </article>
-
-        <article class="publication">
-          <div class="publication-year">2026</div>
-          <div class="publication-content">
-            <div class="pub-meta"><span class="venue">ACM TACO</span> <span class="status">Accepted</span></div>
-            <h3>OR-LSM: Optimizing Read Performance for LSM-KVS via Adaptive Caching Management and Scan Mode Selection</h3>
-            <p class="authors">Shaoyin Huang, <strong>Ziyan Zhang</strong>, Jiazhi Jiang, Yang Liu, Yutong Lu, and Zhiguang Chen.</p>
-            <p class="pub-details">Accepted for publication · 2026</p>
+        </div>
+      </article>
+      <article>
+        <div class="venue"><span>IEICE</span> 2021</div>
+        <div>
+          <h3><a href="https://www.jstage.jst.go.jp/article/transinf/E104.D/2/E104.D_2020EDL8123/_article/-char/ja/" target="_blank" rel="noopener noreferrer">SEM Image Quality Assessment Based on Texture Inpainting</a></h3>
+          <p class="authors">Z. Lu, <strong>Z. Zhang</strong>, Y. Wang, L. Dong, and S. Liang.</p>
+          <p>IEICE Transactions on Information and Systems, 104(2), 341–345</p>
+          <div class="links">
+            <a href="https://www.jstage.jst.go.jp/article/transinf/E104.D/2/E104.D_2020EDL8123/_article/-char/ja/" target="_blank" rel="noopener noreferrer">Paper</a>
+            <a href="https://github.com/ziyan-zhang/TI-SEM-IQA" target="_blank" rel="noopener noreferrer">Code</a>
           </div>
-        </article>
-
-        <article class="publication">
-          <div class="publication-year">2026</div>
-          <div class="publication-content">
-            <div class="pub-meta"><span class="venue">HPDC '26</span> <span class="status published">Published</span></div>
-            <h3>POLAR-PIC: A Holistic Framework for Matrixized PIC with Co-Designed Compute, Layout, and Communication</h3>
-            <p class="authors">Yizhuo Rao, Xingjian Cui, Shangzhi Pang, Jiabin Xie, Guangnan Feng, Jinhui Wei, <strong>Ziyan Zhang</strong>, Languang Gao, Zhenyu Wang, Zhiguang Chen, and Yutong Lu.</p>
-            <p class="pub-details">35th International Symposium on High-Performance Parallel and Distributed Computing (HPDC), 2026</p>
-            <div class="pub-links">
-              <a href="https://doi.org/10.1145/3806645.3807574" target="_blank" rel="noopener noreferrer">Paper / DOI <span aria-hidden="true">↗</span></a>
-              <a href="https://arxiv.org/abs/2604.19337" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="publication-year">2026</div>
-          <div class="publication-content">
-            <div class="pub-meta"><span class="venue">Frontiers of Computer Science</span> <span class="status published">Published</span></div>
-            <h3>Superior F1-score: I/O feature driven algorithms for stream computing systems workload identification</h3>
-            <p class="authors">Yuxiao Han, Yubo Liu, <strong>Ziyan Zhang</strong>, Fei Li, Zhiguang Chen, and Nong Xiao.</p>
-            <p class="pub-details">Frontiers of Computer Science, 20(5), Article 2005102, 2026</p>
-            <div class="pub-links">
-              <a href="https://doi.org/10.1007/s11704-024-40710-5" target="_blank" rel="noopener noreferrer">Paper / DOI <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="publication">
-          <div class="publication-year">2021</div>
-          <div class="publication-content">
-            <div class="pub-meta"><span class="venue">IEICE Trans. Inf. &amp; Syst.</span></div>
-            <h3>SEM Image Quality Assessment Based on Texture Inpainting</h3>
-            <p class="authors">Z. Lu, <strong>Z. Zhang</strong>, Y. Wang, L. Dong, and S. Liang.</p>
-            <p class="pub-details">IEICE Transactions on Information and Systems, 104(2), 341–345, 2021</p>
-            <div class="pub-links">
-              <a href="https://www.jstage.jst.go.jp/article/transinf/E104.D/2/E104.D_2020EDL8123/_article/-char/ja/" target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/ziyan-zhang/TI-SEM-IQA" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <span>© 2026 Ziyan Zhang</span>
-      <span>A little corner for research and curiosity · <a href="mailto:zhangzy273@mail2.sysu.edu.cn">Say hello</a></span>
-    </footer>
-  </div>
-  <script>
-    (function () {
-      var button = document.getElementById('theme-toggle');
-      var saved = null;
-      try { saved = window.localStorage.getItem('zz-theme'); } catch (e) {}
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      function applyTheme(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        button.textContent = isDark ? 'Light mode' : 'Dark mode';
-        button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      }
-      applyTheme(dark);
-      button.addEventListener('click', function () {
-        dark = !dark;
-        applyTheme(dark);
-        try { window.localStorage.setItem('zz-theme', dark ? 'dark' : 'light'); } catch (e) {}
-      });
-    }());
-  </script>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Ziyan Zhang</span>
+    <a href="mailto:zhangzy273@mail2.sysu.edu.cn">Say hello</a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>
