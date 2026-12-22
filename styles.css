@@ -58,10 +58,15 @@ a:focus-visible { outline: 3px solid #127866; outline-offset: 4px; border-radius
   stroke-width: 1.8;
 }
 
+/* The original spring landscape also works with scripting disabled. */
+:root[data-season="summer"] { --landscape: url("assets/hills-summer.webp"); }
+:root[data-season="autumn"] { --landscape: url("assets/hills-autumn.webp"); }
+:root[data-season="winter"] { --landscape: url("assets/hills-winter.webp"); }
+
 /* Keep the shoreline below the text, even when the introduction wraps. */
 header {
   --shore: clamp(20rem, 33.333vw, 32rem);
-  background: #fef9f0 url("assets/hills.webp") center bottom / 100% var(--shore) no-repeat;
+  background: #fef9f0 var(--landscape, url("assets/hills.webp")) center bottom / 100% var(--shore) no-repeat;
   padding-bottom: calc(var(--shore) * .275);
 }
 .bar, .brand, nav, .contact, .contact a, .topics, .topics li, .links, footer {
@@ -200,12 +205,6 @@ article + article, footer { border-top: 1px solid var(--rule); }
   font-size: .8rem;
   font-weight: 700;
 }
-.venue a { display: inline-flex; align-items: center; gap: .4rem; color: inherit; }
-.venue a:is(:hover, :focus-visible) { color: var(--green); }
-.venue .icon { width: 1em; height: 1em; }
-@media (hover: hover) {
-  article:not(:hover, :focus-within, :target) .venue .icon { opacity: 0; }
-}
 h3 { font-size: 1.08rem; letter-spacing: -.015em; line-height: 1.4; text-wrap: balance; }
 h3 a { color: inherit; }
 h3 a:is(:hover, :focus-visible) { color: var(--green); text-decoration-thickness: 1px; }
@@ -213,8 +212,7 @@ h3 a:is(:hover, :focus-visible) { color: var(--green); text-decoration-thickness
   article:target .venue span { color: white; background: var(--green); }
 }
 article p { margin-top: .25rem; }
-.authors { margin-top: .4rem; color: var(--copy); text-wrap: pretty; }
-.authors strong { white-space: nowrap; }
+.authors { margin-top: .4rem; color: var(--copy); text-wrap: pretty; overflow-wrap: anywhere; }
 .authors small { color: #46786c; font-size: .92em; white-space: nowrap; }
 .links { flex-wrap: wrap; gap: 0 1.35rem; margin-top: .3rem; font-weight: 700; font-size: .82rem; }
 .links a { padding-block: .21rem; overflow-wrap: anywhere; }
@@ -278,7 +276,6 @@ footer a:last-child { margin-left: auto; }
 @media screen and (max-width: 30rem) {
   .topics { display: grid; grid-template-columns: 1fr 1fr; width: 100%; align-items: stretch; }
   .topics li:last-child { grid-column: 1 / -1; }
-  .venue a { padding-block: .35rem; margin-block: -.35rem; }
   .links a, footer a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.6rem; }
   .links { margin-block: 0 -.45rem; }
 }

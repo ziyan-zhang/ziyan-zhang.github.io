@@ -10,7 +10,18 @@
   <link rel="canonical" href="https://ziyan-zhang.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/sunrise.svg">
   <link rel="preload" href="assets/fonts/Fraunces_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261222-2">
+  <script>
+    {
+      // Follow Guangzhou's calendar (UTC+8). A preview only applies to this URL.
+      const month = new Date(Date.now() + 8 * 3600000).getUTCMonth() + 1;
+      const season = month === 12 || month === 1 ? "winter"
+        : month <= 4 ? "spring" : month <= 8 ? "summer" : "autumn";
+      const preview = new URLSearchParams(location.search).get("season");
+      document.documentElement.dataset.season =
+        ["spring", "summer", "autumn", "winter"].includes(preview) ? preview : season;
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261222-3">
 </head>
 <body id="top">
   <a class="skip" href="#publications">Skip to publications</a>
@@ -33,7 +44,7 @@
           <h1>Ziyan Zhang <span lang="zh-Hans">张子岩</span></h1>
           <p class="role">Ph.D. student at <strong>Sun Yat-sen University</strong></p>
           <p class="school">School of Computer Science and Engineering <span>Guangzhou, China</span></p>
-          <p class="intro">I study file systems and storage, especially how different layers of a system interact. I’m also exploring GPU-initiated I/O and how storage can support LLM inference.</p>
+          <p class="intro">I study how file and storage systems scale with parallelism, from file system journaling on multicore CPUs to GPU-initiated I/O. I’m also exploring how storage systems can better support LLM inference.</p>
           <div class="contact">
             <a href="mailto:zhangzy273@mail2.sysu.edu.cn" title="zhangzy273@mail2.sysu.edu.cn">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
@@ -87,19 +98,14 @@
 
     <section id="publications" aria-labelledby="pub-title">
       <h2 id="pub-title">Publications</h2>
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <symbol id="link-icon" viewBox="0 0 24 24">
-          <path d="m9 15 6-6m-4-3 2-2a5 5 0 1 1 7 7l-2 2m-5 5-2 2a5 5 0 1 1-7-7l2-2"/>
-        </symbol>
-      </svg>
       <article id="strataj">
         <div class="venue">
           <span>ACM TACO</span>
-          <a href="#strataj" title="Link to this entry" aria-label="2026, link to the StrataJ entry">2026 <svg class="icon" aria-hidden="true"><use href="#link-icon"/></svg></a>
+          <time>2026</time>
         </div>
         <div>
           <h3><a href="https://doi.org/10.1145/3858621" target="_blank" rel="noopener noreferrer">StrataJ: Enhancing File System Journaling Scalability via Adaptive Concurrency Control and Full-Stack Optimizations</a></h3>
-          <p class="authors"><strong>Ziyan Zhang</strong>, Yubo Liu, Yongfeng Wang, Yuanyin Zhang, Shaoyin Huang, Yuxiao Han, Jinhui Wei, Yizhuo Rao, Languang Gao, Zhiguang Chen, and Yutong Lu.</p>
+          <p class="authors"><strong>Ziyan&nbsp;Zhang</strong>, Yubo&nbsp;Liu, Yongfeng&nbsp;Wang, Yuanyin&nbsp;Zhang, Shaoyin&nbsp;Huang, Yuxiao&nbsp;Han, Jinhui&nbsp;Wei, Yizhuo&nbsp;Rao, Languang&nbsp;Gao, Zhiguang&nbsp;Chen, and Yutong&nbsp;Lu.</p>
           <div class="links">
             <a href="https://doi.org/10.1145/3858621" target="_blank" rel="noopener noreferrer">DOI 10.1145/3858621</a>
           </div>
@@ -108,11 +114,11 @@
       <article id="or-lsm">
         <div class="venue">
           <span>ACM TACO</span>
-          <a href="#or-lsm" title="Link to this entry" aria-label="2026, link to the OR-LSM entry">2026 <svg class="icon" aria-hidden="true"><use href="#link-icon"/></svg></a>
+          <time>2026</time>
         </div>
         <div>
           <h3><a href="https://dl.acm.org/doi/full/10.1145/3848516" target="_blank" rel="noopener noreferrer">OR-LSM: Optimizing Read Performance for LSM-KVS via Adaptive Caching Management and Scan Mode Selection</a></h3>
-          <p class="authors">Shaoyin Huang, <strong>Ziyan Zhang</strong>, Jiazhi Jiang, Yang Liu, Yutong Lu, and Zhiguang Chen.</p>
+          <p class="authors">Shaoyin&nbsp;Huang, <strong>Ziyan&nbsp;Zhang</strong>, Jiazhi&nbsp;Jiang, Yang&nbsp;Liu, Yutong&nbsp;Lu, and Zhiguang&nbsp;Chen.</p>
           <div class="links">
             <a href="https://doi.org/10.1145/3848516" target="_blank" rel="noopener noreferrer">DOI 10.1145/3848516</a>
           </div>
@@ -121,11 +127,11 @@
       <article id="polar-pic">
         <div class="venue">
           <span>HPDC</span>
-          <a href="#polar-pic" title="Link to this entry" aria-label="2026, link to the POLAR-PIC entry">2026 <svg class="icon" aria-hidden="true"><use href="#link-icon"/></svg></a>
+          <time>2026</time>
         </div>
         <div>
           <h3><a href="https://doi.org/10.1145/3806645.3807574" target="_blank" rel="noopener noreferrer">POLAR-PIC: A Holistic Framework for Matrixized PIC with Co-Designed Compute, Layout, and Communication</a></h3>
-          <p class="authors">Yizhuo Rao, Xingjian Cui, Shangzhi Pang, Jiabin Xie, Guangnan Feng, Jinhui Wei, <strong>Ziyan Zhang</strong>, Languang Gao, Zhenyu Wang, Zhiguang Chen, and Yutong Lu.</p>
+          <p class="authors">Yizhuo&nbsp;Rao, Xingjian&nbsp;Cui, Shangzhi&nbsp;Pang, Jiabin&nbsp;Xie, Guangnan&nbsp;Feng, Jinhui&nbsp;Wei, <strong>Ziyan&nbsp;Zhang</strong>, Languang&nbsp;Gao, Zhenyu&nbsp;Wang, Zhiguang&nbsp;Chen, and Yutong&nbsp;Lu.</p>
           <p>35th International Symposium on High-Performance Parallel and Distributed Computing</p>
           <div class="links">
             <a href="https://doi.org/10.1145/3806645.3807574" target="_blank" rel="noopener noreferrer">DOI 10.1145/3806645.3807574</a>
@@ -136,11 +142,11 @@
       <article id="superior-f1">
         <div class="venue">
           <span>FCS</span>
-          <a href="#superior-f1" title="Link to this entry" aria-label="2026, link to the Superior F1-score entry">2026 <svg class="icon" aria-hidden="true"><use href="#link-icon"/></svg></a>
+          <time>2026</time>
         </div>
         <div>
           <h3><a href="https://doi.org/10.1007/s11704-024-40710-5" target="_blank" rel="noopener noreferrer">Superior F1-score: I/O feature driven algorithms for stream computing systems workload identification</a></h3>
-          <p class="authors">Yuxiao Han, Yubo Liu, <strong>Ziyan Zhang</strong>, Fei Li, Zhiguang Chen, and Nong Xiao.</p>
+          <p class="authors">Yuxiao&nbsp;Han, Yubo&nbsp;Liu, <strong>Ziyan&nbsp;Zhang</strong>, Fei&nbsp;Li, Zhiguang&nbsp;Chen, and Nong&nbsp;Xiao.</p>
           <p>Frontiers of Computer Science, 20(5), Article 2005102</p>
           <div class="links">
             <a href="https://doi.org/10.1007/s11704-024-40710-5" target="_blank" rel="noopener noreferrer">DOI 10.1007/s11704-024-40710-5</a>
@@ -150,11 +156,11 @@
       <article id="sem-iqa">
         <div class="venue">
           <span>IEICE</span>
-          <a href="#sem-iqa" title="Link to this entry" aria-label="2021, link to the SEM image quality assessment entry">2021 <svg class="icon" aria-hidden="true"><use href="#link-icon"/></svg></a>
+          <time>2021</time>
         </div>
         <div>
           <h3><a href="https://www.jstage.jst.go.jp/article/transinf/E104.D/2/E104.D_2020EDL8123/_article/-char/ja/" target="_blank" rel="noopener noreferrer">SEM Image Quality Assessment Based on Texture Inpainting</a></h3>
-          <p class="authors">Z. Lu, <strong>Z. Zhang</strong> <small>(corresponding author)</small>, Y. Wang, L. Dong, and S. Liang.</p>
+          <p class="authors">Z.&nbsp;Lu, <strong>Z.&nbsp;Zhang</strong> <small>(corresponding author)</small>, Y.&nbsp;Wang, L.&nbsp;Dong, and S.&nbsp;Liang.</p>
           <p>IEICE Transactions on Information and Systems, 104(2), 341–345</p>
           <div class="links">
             <a href="https://www.jstage.jst.go.jp/article/transinf/E104.D/2/E104.D_2020EDL8123/_article/-char/ja/" target="_blank" rel="noopener noreferrer">Paper</a>
