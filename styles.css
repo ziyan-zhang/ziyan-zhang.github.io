@@ -68,7 +68,7 @@ header {
   display: flex;
   align-items: center;
 }
-.bar { justify-content: space-between; padding-block: 1.15rem; }
+.bar { justify-content: space-between; padding-block: 1.15rem; flex-wrap: wrap; }
 .brand { color: var(--ink); gap: .5rem; font: 1.56rem/1 var(--display); letter-spacing: -.06em; }
 .brand:hover, nav a:hover, .contact a:hover { text-decoration: none; }
 .brand span span { color: #d98b1d; }
@@ -92,9 +92,9 @@ nav a::after {
   transition: transform .18s;
 }
 nav a:is(:hover, :focus-visible)::after,
-body:not(:has(main :target)) nav [href="#about"]::after,
-body:has(#research:target) nav [href="#research"]::after,
-body:has(#publications:target) nav [href="#publications"]::after {
+body:not(:has(main :target)) nav:not(:hover, :focus-within) [href="#about"]::after,
+body:has(#research:target) nav:not(:hover, :focus-within) [href="#research"]::after,
+body:has(#publications:target, article:target) nav:not(:hover, :focus-within) [href="#publications"]::after {
   transform: rotate(-2deg) scaleX(1);
 }
 
@@ -140,21 +140,19 @@ h1 span {
 .contact a:first-child:hover { background: #075446; }
 
 figure {
-  position: relative;
   padding: 4% 4% 0;
-  border-radius: 9px;
-  transform: rotate(2.5deg);
+  border-radius: 7px;
+  transform: rotate(1deg);
   background: white;
-  box-shadow: 0 12px 28px -8px #4d533930, 0 2px 6px #55442714;
+  box-shadow: 0 10px 24px -8px #4d533928, 0 2px 5px #55442710;
 }
 figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
 figcaption {
   padding-block: .53em .62em;
   text-align: center;
-  color: #415650;
-  font: clamp(.86rem, 1.6vw, 1.15rem)/1.2 Caveat, cursive;
+  color: #516760;
+  font: clamp(.86rem, 1.6vw, 1.1rem)/1.2 Caveat, cursive;
 }
-.rays { position: absolute; top: -7%; right: -16%; width: 18%; }
 
 /* Research */
 section { padding-block: 2rem; }
@@ -165,20 +163,17 @@ section { padding-block: 2rem; }
   gap: .4rem;
   padding: .38rem .6rem;
   font-size: .85rem;
-  border-radius: .55rem;
-  color: #216653;
-  background: #e8f4eb;
+  border-radius: .4rem;
+  color: #305d50;
+  background: #edf3ed;
 }
-.topics li:nth-child(2) { color: #365f79; background: #eaf2fa; }
-.topics li:nth-child(3) { color: #70532a; background: #fdf1d9; }
-.topics li:nth-child(4) { color: #675585; background: #f2eef9; }
-.topics li:nth-child(5) { color: #8c4f3b; background: #fceddf; }
-.topics .icon { width: 1.05rem; height: 1.05rem; }
+.topics .icon { flex: none; width: 1.05rem; height: 1.05rem; color: #397561; }
 
 /* Bibliography */
 #publications { border-top: 1px solid var(--rule); padding-top: 1.6rem; padding-bottom: .6rem; }
 #publications h2 { margin-bottom: .2rem; }
 article {
+  scroll-margin-top: 1rem;
   display: grid;
   grid-template-columns: 6.25rem minmax(0, 1fr);
   gap: 1.15rem;
@@ -205,33 +200,43 @@ article + article, footer { border-top: 1px solid var(--rule); }
   font-size: .8rem;
   font-weight: 700;
 }
+.venue a { display: inline-flex; align-items: center; gap: .4rem; color: inherit; }
+.venue a:is(:hover, :focus-visible) { color: var(--green); }
+.venue .icon { width: 1em; height: 1em; }
+@media (hover: hover) {
+  article:not(:hover, :focus-within, :target) .venue .icon { opacity: 0; }
+}
 h3 { font-size: 1.08rem; letter-spacing: -.015em; line-height: 1.4; text-wrap: balance; }
 h3 a { color: inherit; }
-h3 a:hover { color: var(--green); text-decoration-thickness: 1px; }
+h3 a:is(:hover, :focus-visible) { color: var(--green); text-decoration-thickness: 1px; }
+@media screen {
+  article:target .venue span { color: white; background: var(--green); }
+}
 article p { margin-top: .25rem; }
-.authors { margin-top: .4rem; color: var(--copy); }
+.authors { margin-top: .4rem; color: var(--copy); text-wrap: pretty; }
 .authors strong { white-space: nowrap; }
+.authors small { color: #46786c; font-size: .92em; white-space: nowrap; }
 .links { flex-wrap: wrap; gap: 0 1.35rem; margin-top: .3rem; font-weight: 700; font-size: .82rem; }
 .links a { padding-block: .21rem; overflow-wrap: anywhere; }
 .links a::after { content: " ↗" / ""; font: 1em/1 Arial, sans-serif; }
 footer { padding: 1.2rem 0 2rem; gap: 1.2rem; font-size: .86rem; color: var(--soft); flex-wrap: wrap; }
 footer a:last-child { margin-left: auto; }
 
-@media (min-width: 77rem) and (max-width: 82rem) {
+@media screen and (min-width: 77rem) and (max-width: 82rem) {
   header { background-size: 110% var(--shore); background-position: 75% bottom; }
 }
-@media (max-width: 77rem) {
+@media screen and (max-width: 77rem) {
   header {
     --shore: clamp(14rem, 28vw, 21rem);
     padding-bottom: calc(var(--shore) * .47);
   }
 }
-@media (max-width: 68rem) {
+@media screen and (max-width: 68rem) {
   .wrap { width: 88%; }
   .profile { gap: 2.2rem; padding-right: 4%; }
   #research { flex-direction: column; align-items: start; }
 }
-@media (max-width: 52rem) {
+@media screen and (max-width: 52rem) {
   .wrap { width: 90%; }
   .profile { grid-template-columns: minmax(0, 1fr) 28%; gap: 1.5rem; padding-right: 2%; }
   .intro { font-size: .96rem; }
@@ -243,11 +248,11 @@ footer a:last-child { margin-left: auto; }
   .topics li { font-size: .8rem; padding: .35rem .5rem; }
   .topics .icon { width: .94rem; height: .94rem; }
 }
-@media (min-width: 42rem) and (max-width: 47rem) {
+@media screen and (min-width: 42rem) and (max-width: 47rem) {
   .school span { display: block; }
   .school span::before { content: none; }
 }
-@media (max-width: 42rem) {
+@media screen and (max-width: 42rem) {
   header { --shore: clamp(11rem, 40vw, 16rem); padding-bottom: calc(var(--shore) * .4); }
   .bar { padding-block: .85rem; }
   .brand { font-size: 1.25rem; gap: .3rem; }
@@ -270,23 +275,54 @@ footer a:last-child { margin-left: auto; }
   h3 { font-size: 1.01rem; }
   footer { gap: .45rem .85rem; font-size: .8rem; }
 }
-@media (max-width: 23rem) {
+@media screen and (max-width: 30rem) {
+  .topics { display: grid; grid-template-columns: 1fr 1fr; width: 100%; align-items: stretch; }
+  .topics li:last-child { grid-column: 1 / -1; }
+  .venue a { padding-block: .35rem; margin-block: -.35rem; }
+  .links a, footer a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.6rem; }
+  .links { margin-block: 0 -.45rem; }
+}
+@media screen and (max-width: 23rem) {
   header { padding-bottom: calc(var(--shore) * .5); }
   .role { font-size: .95rem; }
   nav { gap: .7rem; }
   nav a { font-size: .8rem; }
   .contact { column-gap: 1rem; }
   .contact a:first-child { padding-inline: .9rem; }
+  .topics li { font-size: .78rem; gap: .3rem; padding-inline: .35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
 @media print {
+  @page { margin: 14mm; }
+  html { font-size: 10pt; }
+  body { color: #222; background: white; font-variant-ligatures: none; }
   header { background: none; padding: 0; }
-  .bar, .rays, .skip, footer { display: none; }
+  .bar, .skip, footer, .profile figure, svg { display: none; }
   .profile { display: block; padding-top: 0; }
-  .profile figure { display: none; }
   .wrap { width: 100%; }
-  article { break-inside: avoid; }
+  .bio, .intro { max-width: none; text-align: left; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+  h1 { font-size: 2.4rem; margin-bottom: .4rem; }
+  .intro, .contact { margin-top: .5rem; }
+  .contact { gap: 0 1rem; justify-content: start; }
+  .contact a, .contact a:first-child {
+    background: none;
+    color: inherit;
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .contact a::after { content: attr(title); font: 400 .9rem/1.5 "DM Sans", sans-serif; }
+  #research, #publications { padding-block: 1rem 0; gap: .35rem; }
+  #research { flex-direction: column; align-items: start; padding-bottom: 1rem; }
+  .topics { display: flex; gap: 0; }
+  .topics li, .venue span { padding: 0; background: none; font-size: .9rem; }
+  .topics li + li::before { content: "·"; margin-left: .4rem; }
+  article { break-inside: avoid; padding-block: .9rem; font-size: .92rem; }
+  .links, .authors { margin-block: .2rem 0; }
+  .links a { min-height: 0; padding-block: 0; }
+  .links a::after { content: none; }
 }
